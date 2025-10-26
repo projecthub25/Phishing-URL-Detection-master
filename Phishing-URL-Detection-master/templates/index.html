@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="This website is develop for identify the safety of url.">
+  <meta name="keywords" content="phishing url,phishing,cyber security,machine learning,classifier,python">
+  <meta name="author" content="VAIBHAV BICHAVE">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+    integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+
+  <link href="static/styles.css" rel="stylesheet">
+  <title>URL detection</title>
+</head>
+
+<body>
+  <main class="page-wrap">
+    <div class="container">
+      <div class="hero row align-items-center">
+        <!-- Left: Form -->
+        <div class="col-md-6">
+          <div class="card card-form shadow-sm">
+            <div class="card-body">
+              <h1 class="card-title mb-3">Phishing URL Detection</h1>
+              <p class="lead mb-4">Enter a website URL to check whether it looks safe or suspicious.</p>
+
+              <form action="/" method="post" class="mb-0">
+                <div class="input-group input-group-lg mb-3">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text" id="basic-addon1">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                        <path d="M3 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.5 15a4 4 0 0 1 7 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.5 9a4 4 0 0 0 7 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </div>
+                  <input type="text" class="form-control" name="url" id="url" placeholder="Enter URL (e.g. https://example.com)" required>
+                </div>
+
+                <div class="d-flex">
+                  <button class="btn btn-lg btn-primary mr-3" type="submit">Check URL</button>
+                  <a class="btn btn-lg btn-outline-secondary" href="#" onclick="document.getElementById('url').value='https://chatgpt.com/'; return false;">Try example</a>
+                </div>
+              </form>
+
+              <hr class="my-4">
+
+              <div class="notes">
+                <strong>Tip:</strong> The result is a probability-based safety score from the model. Use caution before visiting unknown links.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Result -->
+        <div class="col-md-6 mt-4 mt-md-0">
+          <div class="card card-result shadow-sm text-center">
+            <div class="card-body">
+              <div class="result-url mb-2">
+                <a class="result-link" href="{{ url }}" target="_blank" id="resultLink">{{ url }}</a>
+              </div>
+
+              <h3 id="prediction" class="result-text">Check a URL to see its safety score</h3>
+
+              <div class="result-actions mt-4">
+                <button class="btn btn-success btn-lg mr-2" id="button1" style="display:none" onclick="window.open('{{url}}')" target="_blank">Continue</button>
+                <button class="btn btn-warning btn-lg" id="button2" style="display:none" onclick="window.open('{{url}}')" target="_blank">Still want to Continue</button>
+              </div>
+
+              <div class="score-badge mt-4" aria-hidden>
+                <!-- decorative -->
+                <span class="badge">Model v1</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> <!-- /hero row -->
+    </div> <!-- /container -->
+  </main>
+
+  <!-- scripts (unchanged JS logic uses same IDs) -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+    integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
+    integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI"
+    crossorigin="anonymous"></script>
+
+  <script>
+    let x = '{{xx}}';
+    let num = x*100;
+    if (0<=x && x<0.50){
+      num = 100-num;
+    }
+    let txtx = num.toString();
+    if(x<=1 && x>=0.50){
+      var label = "Website is "+txtx +"% safe to use...";
+      document.getElementById("prediction").innerHTML = label;
+      document.getElementById("button1").style.display="block";
+    }
+    else if (0<=x && x<0.50){
+      var label = "Website is "+txtx +"% unsafe to use..."
+      document.getElementById("prediction").innerHTML = label ;
+      document.getElementById("button2").style.display="block";
+    }
+  </script>
+
+</body>
+</html>
